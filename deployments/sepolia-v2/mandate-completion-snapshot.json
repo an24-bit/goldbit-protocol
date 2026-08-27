@@ -1,0 +1,52 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "generatedAt": "2026-07-07T16:11:01.291Z",
+  "blockNumber": 11223476,
+  "deployer": "0x411e9a6fD5347C3705C91B81ef3548406D055218",
+  "feedsRegistered": [
+    {
+      "symbol": "GOLD",
+      "primaryAdapter": "0x49e79252CaDb107c3ADAeb91680199CF1Bc8d80B",
+      "backupAdapter": "0x52694685a91444fB65F2965E195bBEf2876F2F69",
+      "expo": -3
+    },
+    {
+      "symbol": "SILVER",
+      "primaryAdapter": "0x677B2dfD94a525e41cfa2952D0eeB8fB4aAa11Bf",
+      "backupAdapter": "0x14e71aB4D2758678a42EB12cC5c39069fba329d8",
+      "expo": -5
+    },
+    {
+      "symbol": "PLATINUM",
+      "primaryAdapter": "0x911c9358aB04973C8980CB21DfEF66912C05ECC5",
+      "backupAdapter": "0x0Dc4e4B6fae76CDFC6c130f62B25beBd28c2Ad50",
+      "expo": -3
+    }
+  ],
+  "feedsSkipped": [],
+  "sleevesRegistered": [
+    {
+      "symbol": "GOLD",
+      "hwm": "4143159000000000000000"
+    },
+    {
+      "symbol": "SILVER",
+      "hwm": "60793000000000000000"
+    },
+    {
+      "symbol": "PLATINUM",
+      "hwm": "1649352000000000000000"
+    }
+  ],
+  "sleevesSkipped": [
+    "BTC",
+    "ETH"
+  ],
+  "notes": {
+    "usdc": "Oracle feed only — no drawdown sleeve (cash safety reserve by design).",
+    "sovereign": "AllocationEngineV2 bucket only (OUSG/bIB01) — no market price feed.",
+    "metalsSource": "Pyth single-source on Sepolia (no native Chainlink metals feeds); mainnet uses Chainlink primary + Pyth backup.",
+    "metalsMarketHours": "Metal feeds follow market hours and may be stale outside trading sessions; keeper skips gracefully."
+  }
+}

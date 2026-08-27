@@ -1,0 +1,80 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployedAt": "2026-06-05T15:59:31.634Z",
+  "deployer": "0x411e9a6fD5347C3705C91B81ef3548406D055218",
+  "durationSeconds": 162,
+  "totalGasUsed": "9959341",
+  "contracts": [
+    {
+      "name": "GoldbitToken",
+      "address": "0xF6DD273bB3aB6Db5fc8147DDBb7235EDC266d568",
+      "txHash": "0x14e37a50b4d1f66a040bcf0183654edb8f5ee600fce696de596c350345852f2b",
+      "block": 10995889,
+      "gasUsed": "597793"
+    },
+    {
+      "name": "EmergencyController",
+      "address": "0x8E27acc5be89E94835ce8eA1B6D0c7311c173461",
+      "txHash": "0xf803044881b4ebd6b6ec09bad503203af2039723b3fd6f346e7e96d4aab6518d",
+      "block": 10995890,
+      "gasUsed": "707129"
+    },
+    {
+      "name": "OracleManagerV2",
+      "address": "0x63FEE52c18bF3E75194121530bCf5CececF0A677",
+      "txHash": "0x85cc1ac5cb3aa24ed5ee5803cd30493a34966ad3363dd6313c50ab10960a1ba4",
+      "block": 10995891,
+      "gasUsed": "1331821"
+    },
+    {
+      "name": "RulesEngineV2",
+      "address": "0x003Bb473957F13376a9591632c7006A46a71453d",
+      "txHash": "0x3c4b483df6a1a989b78bc7bf73751be264d406ac9810af8a7fbf240de72dc2ab",
+      "block": 10995892,
+      "gasUsed": "1203251"
+    },
+    {
+      "name": "RecoveryCoordinatorV2",
+      "address": "0xb6f1dD3108192337C78CEFd623a9572bBCCBdd4a",
+      "txHash": "0x8a0f2dd1c24336771b2a599d60cac0b026ec8869f99ccee5d6012fe700322498",
+      "block": 10995893,
+      "gasUsed": "657765"
+    },
+    {
+      "name": "AllocationEngineV2",
+      "address": "0x1855705fBFA7241173E843f901FD440ABfC659f3",
+      "txHash": "0x213e7941b1c96c231d5ce42224cec459be7de6ce0a43f4e4342dabf681a57158",
+      "block": 10995894,
+      "gasUsed": "869139"
+    },
+    {
+      "name": "TreasuryManagerV2",
+      "address": "0xbc9201c05384b1990A03b54F0d35339510c78a26",
+      "txHash": "0x06ba19ccb9eced81c95827081b663b3c615980616c40088234a63b113cda5eea",
+      "block": 10995895,
+      "gasUsed": "1037841"
+    },
+    {
+      "name": "RewardsManagerV2",
+      "address": "0x0a9506121c0A60D275B654Eabc4A6A42c2079dD9",
+      "txHash": "0x9f91f364dca1ea09f1ec8af695aea78e7720894eb5c6da33c01f044c923e9c49",
+      "block": 10995896,
+      "gasUsed": "1111942"
+    },
+    {
+      "name": "GovernanceV2",
+      "address": "0x1015774b82cdF31097c0F6465CF508d2075B451F",
+      "txHash": "0xa15d08ad70e3191a37006a9139597791abcdb80bb5814407b5e14781f9bf9cb8",
+      "block": 10995897,
+      "gasUsed": "1358473"
+    },
+    {
+      "name": "GovernanceExecutorV2",
+      "address": "0x045754fCaE43C71eF4eBB19A3AEa4b4C00F44648",
+      "txHash": "0xb973efa6d90c3fbc87b6525ff4d89399c5155cc91603da77785852a31dcc4bf4",
+      "block": 10995898,
+      "gasUsed": "1084187"
+    }
+  ]
+}

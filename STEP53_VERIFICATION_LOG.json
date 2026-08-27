@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-06-06T21:23:33.896Z",
+  "results": [
+    {
+      "contract": "RewardsManagerV2",
+      "address": "0x51e15E990bBfB7b61a9D07d25D2eD7211e1C6677",
+      "beforeEtherscan": "SKIPPED",
+      "verifyAttempt": "SKIPPED",
+      "verifyDetail": "ETHERSCAN_API_KEY not set",
+      "afterEtherscan": "SKIPPED"
+    },
+    {
+      "contract": "GovernanceV2",
+      "address": "0xfEE8c90aC33729e0f4aa073c532745B648D941f4",
+      "beforeEtherscan": "SKIPPED",
+      "verifyAttempt": "SKIPPED",
+      "verifyDetail": "ETHERSCAN_API_KEY not set",
+      "afterEtherscan": "SKIPPED"
+    },
+    {
+      "contract": "GovernanceExecutorV2",
+      "address": "0x3fB2601eaDF85f24Ec8023397C3e80Aa5694d81D",
+      "beforeEtherscan": "SKIPPED",
+      "verifyAttempt": "SKIPPED",
+      "verifyDetail": "ETHERSCAN_API_KEY not set",
+      "afterEtherscan": "SKIPPED"
+    }
+  ]
+}

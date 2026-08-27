@@ -1,0 +1,637 @@
+
+[1m── Checking: Contracts compile[0m
+   (the smart contracts still build without errors)
+
+> goldbit-platform@1.0.0 compile
+> hardhat compile
+
+Nothing to compile
+   [0;32mPASS[0m
+
+[1m── Checking: Full test suite (312 tests)[0m
+   (all rules, safety, recovery, fees and token logic behave correctly)
+
+> goldbit-platform@1.0.0 test
+> hardhat test
+
+
+
+  AllocationEngine
+    allocation validation
+      ✔ returns default target allocations
+      ✔ validateAllocationModel returns true for defaults
+      ✔ rejects invalid allocation on update (94ms)
+      ✔ rejects allocation total above 10000
+      ✔ rejects allocation total below 10000
+    rebalance plan generation
+      ✔ generates signed deltas from target minus current
+      ✔ reverts when current allocation total is invalid
+    invalid allocation rejection
+      ✔ reverts updateAllocation from non-owner
+
+  AllocationEngineV2
+    constructor and emergency link
+      ✔ reverts zero emergency address
+      ✔ stores immutable emergency reference
+    NORMAL state
+      ✔ validates default allocation model
+      ✔ updates allocation
+      ✔ generates rebalance plan
+    PAUSED state
+      ✔ reverts updateAllocation with ProtocolOperationsPaused
+      ✔ reverts generateRebalancePlan with ProtocolOperationsPaused
+      ✔ allows views during global pause
+      ✔ owner cannot bypass pause on updateAllocation
+    INCIDENT_REVIEW state
+      ✔ reverts protected functions with ProtocolOperationsPaused
+      ✔ allows views during incident review
+    Resume
+      ✔ restores allocation updates after resumeOperations (44ms)
+
+  ChainlinkAdapter
+    CA-01 constructor
+      ✔ stores immutable aggregator and feedDecimals (70ms)
+      ✔ reverts ZeroAggregatorAddress
+      ✔ reverts InvalidAggregator for non-contract address
+    CA-02 eight decimal scaling
+      ✔ scales 8-decimal answer to 18 decimals (40ms)
+    CA-03 eighteen decimal unchanged
+      ✔ returns 18-decimal answer unchanged (46ms)
+    CA-04 non-positive answer
+      ✔ reverts when answer is zero (44ms)
+      ✔ reverts when answer is negative (46ms)
+    CA-05 incomplete round
+      ✔ reverts when answeredInRound < roundId (68ms)
+    CA-06 Chainlink updatedAt
+      ✔ returns Chainlink updatedAt not block.timestamp (55ms)
+    CA-07 overflow protection
+      ✔ reverts PriceOverflow when scaling up overflows (51ms)
+    CA-08 aggregator failure
+      ✔ reverts when aggregator latestRoundData fails (50ms)
+
+  ChainlinkAdapter integration
+    adapter registration and OracleManagerV2
+      ✔ registers ChainlinkAdapter and reads validated price (247ms)
+    heartbeat expiry
+      ✔ marks primary unhealthy when Chainlink updatedAt exceeds heartbeat (473ms)
+    failover
+      ✔ uses backup ChainlinkAdapter when primary is stale (416ms)
+    pause behavior
+      ✔ blocks getValidatedPrice during global pause; health views remain available (395ms)
+
+  EmergencyController
+    pause
+      ✔ activates pause from normal state
+      ✔ reverts duplicate pause
+      ✔ reverts pause with empty description
+    incident review
+      ✔ starts incident review from paused state (44ms)
+      ✔ reverts incident review from normal state
+    resume
+      ✔ resumes operations to normal state
+      ✔ reverts resume from paused without review
+    invalid transitions
+      ✔ reverts pause from non-owner
+
+  Exit surfaces — what can and cannot cash out
+    ABI boundary — no user deposit / redeem / withdraw paths
+      ✔ AllocationEngineV2 exposes no forbidden cash-out/deposit function names
+      ✔ EmergencyController exposes no forbidden cash-out/deposit function names
+      ✔ GoldbitToken exposes no forbidden cash-out/deposit function names
+      ✔ GovernanceExecutorV2 exposes no forbidden cash-out/deposit function names
+      ✔ GovernanceV2 exposes no forbidden cash-out/deposit function names
+      ✔ OracleManagerV2 exposes no forbidden cash-out/deposit function names
+      ✔ RecoveryCoordinatorV2 exposes no forbidden cash-out/deposit function names
+      ✔ RewardsManagerV2 exposes no forbidden cash-out/deposit function names
+      ✔ RulesEngineV2 exposes no forbidden cash-out/deposit function names
+      ✔ TreasuryManagerV2 exposes no forbidden cash-out/deposit function names
+      ✔ AssetVault is not part of the canonical V2 integration stack (342ms)
+    Runtime behaviour — safety exit is a rule signal, not a payout
+      ✔ triggerSafetyExit changes sleeve state only (no ETH transfer from RulesEngineV2) (551ms)
+    Runtime behaviour — only documented token exit paths
+      ✔ GBIT exits via standard ERC-20 transfer (market sale is off-protocol) (559ms)
+      ✔ RewardsManagerV2.claimRewards pays GBIT from a pre-funded pool only (400ms)
+      ✔ TreasuryManagerV2.distributeFees splits treasury balance — not user withdrawals (675ms)
+
+  GoldbitToken
+    deployment
+      ✔ sets name and symbol
+      ✔ mints max supply to deployer
+    supply
+      ✔ exposes MAX_SUPPLY constant
+      ✔ does not increase supply on transfer (43ms)
+    transfers
+      ✔ transfers tokens between accounts (41ms)
+      ✔ reverts when balance insufficient
+    burns
+      ✔ burns tokens and reduces supply (50ms)
+      ✔ reverts burn exceeding balance
+
+  Governance
+    proposal creation
+      ✔ creates proposal in PROPOSED status
+      ✔ reverts empty title
+    approval
+      ✔ approves proposed item and sets timelock anchor (104ms)
+      ✔ reverts approval from non-owner
+    timelock
+      ✔ reverts execution before timelock expires
+      ✔ allows execution after timelock (40ms)
+    execution
+      ✔ reverts double execution
+    cancellation
+      ✔ cancels proposed item (40ms)
+      ✔ reverts cancel after execution (56ms)
+
+  GovernanceExecutor integration
+    GE-INT-01 full lifecycle
+      ✔ create, approve, timelock, execute changes module state
+    GE-INT-02 execution changes module state
+      ✔ updates oracle state only after bound execution (61ms)
+    GE-INT-03 pause blocks execution
+      ✔ blocks execution during global pause (55ms)
+    GE-INT-04 cancel prevents execution
+      ✔ cannot execute a cancelled proposal
+    GE-INT-05 timelock enforcement
+      ✔ reverts execution before timelock expiry
+    GE-INT-06 oracle primary feed update
+      ✔ executes ORACLE_UPDATE_PRIMARY_V1 and changes price source
+    GE-INT-08 oracle register via governance
+      ✔ registers a new asset feed after timelock execution (72ms)
+    GE-INT-07 malformed hash
+      ✔ reverts on hash mismatch and leaves module unchanged
+
+  GovernanceExecutorV2
+    GE-01 constructor
+      ✔ stores immutable governanceV2 and emergencyController
+      ✔ reverts ZeroAddress for missing dependency
+      ✔ stores immutable rewardsManager reference
+    GE-02 unauthorized caller
+      ✔ rejects calls from non-GovernanceV2 caller
+    GE-03 emergency gating
+      ✔ rejects execution when emergency is not NORMAL
+    GE-04 unknown action type
+      ✔ reverts UnknownActionType for unsupported selector
+    GE-05 actionsHash mismatch
+      ✔ reverts when execution payload does not match approved hash
+    GE-06 oracle heartbeat
+      ✔ executes allowlisted setHeartbeat with valid params
+    GE-07 allocation update
+      ✔ executes allowlisted updateAllocation with valid BPS sum
+    GE-08 treasury wallet
+      ✔ executes allowlisted treasury wallet update
+    GE-09 treasury zero address
+      ✔ reverts when treasury wallet is zero
+    GE-10 oracle non-contract feed
+      ✔ reverts when oracle feed update targets a non-contract address
+    GE-12 oracle register asset
+      ✔ executes ORACLE_REGISTER_ASSET_V1 for a new asset
+      ✔ reverts when heartbeat is out of bounds
+      ✔ reverts when asset id is zero
+      ✔ reverts when primary and backup feeds are identical (43ms)
+    GE-13 rewards administration
+      ✔ reverts REWARDS_REGISTER_PARTICIPANT_V1 for zero wallet
+      ✔ executes REWARDS_REGISTER_PARTICIPANT_V1 (41ms)
+      ✔ executes REWARDS_UPDATE_BALANCE_V1 within accrual cap (137ms)
+      ✔ reverts REWARDS_EXPIRE_PARTICIPANT_V1 for zero wallet
+      ✔ executes REWARDS_EXPIRE_PARTICIPANT_V1 (51ms)
+      ✔ reverts rewards update when accrual cap exceeded (46ms)
+    GE-11 disallowed action
+      ✔ reverts for disallowed action such as distributeFees encoding
+
+  GovernanceV2
+    constructor and emergency link
+      ✔ reverts zero emergency address
+      ✔ stores immutable emergency and executor references
+    NORMAL state
+      ✔ creates proposal
+      ✔ approves proposal with bound actions
+      ✔ executes proposal after timelock
+      ✔ updates timelock duration
+    PAUSED state
+      ✔ reverts createProposal with ProtocolOperationsPaused
+      ✔ reverts approveProposal with ProtocolOperationsPaused
+      ✔ reverts executeProposal with ProtocolOperationsPaused
+      ✔ reverts setTimelockDuration with ProtocolOperationsPaused
+      ✔ allows cancelProposal during global pause
+      ✔ allows views during global pause
+    INCIDENT_REVIEW state
+      ✔ reverts protected functions with ProtocolOperationsPaused
+      ✔ allows cancelProposal during incident review
+      ✔ allows views during incident review
+    Resume
+      ✔ restores full proposal flow after resumeOperations (70ms)
+
+  OracleManager
+    feed registration
+      ✔ registers asset feed
+      ✔ reverts duplicate registration
+      ✔ reverts when non-owner registers
+    stale feed rejection
+      ✔ reverts getPrimaryPrice with STALE_ORACLE_DATA
+      ✔ reverts getValidatedPrice when all feeds stale
+    oracle pause
+      ✔ pauses asset oracle and blocks price reads
+      ✔ unpauses asset oracle
+    deviation detection
+      ✔ emits OracleWarning when primary and backup diverge beyond threshold
+      ✔ reports deviation in getOracleHealth
+
+  OracleManagerV2
+    constructor and emergency link
+      ✔ reverts zero emergency address
+      ✔ emits EmergencyControllerLinked and stores immutable reference
+    NORMAL state
+      ✔ registers asset feed
+      ✔ reads primary, backup, and validated prices
+      ✔ updates feeds, heartbeat, and deviation threshold (40ms)
+      ✔ pauses and unpauses per-asset oracle
+      ✔ returns oracle health and config views
+    PAUSED state
+      ✔ reverts protected mutating functions with ProtocolOperationsPaused (118ms)
+      ✔ reverts production price reads with ProtocolOperationsPaused
+      ✔ allows pauseAssetOracle during global pause
+      ✔ allows monitoring views during global pause
+      ✔ owner cannot bypass pause on registerAssetFeed
+    INCIDENT_REVIEW state
+      ✔ reverts protected operations with ProtocolOperationsPaused
+      ✔ allows pauseAssetOracle during incident review
+      ✔ allows health and config views during incident review
+      ✔ restores operations after resumeOperations
+
+  PythCacheAdapter
+    PCA-01 constructor
+      ✔ stores immutable pyth, priceId, expectedExpo, and maxConfidenceBps (71ms)
+      ✔ reverts ZeroPythAddress (45ms)
+      ✔ reverts InvalidPythContract for non-contract address
+      ✔ reverts ZeroPriceId (43ms)
+    PCA-02 refresh updates cache
+      ✔ writes cache on successful refresh (51ms)
+    PCA-03 getPriceData
+      ✔ returns normalized price18 and publishTime as updatedAt (52ms)
+    PCA-04 expo normalization
+      ✔ scales expo -8 to 18 decimals (50ms)
+      ✔ leaves expo -18 unchanged (51ms)
+      ✔ rounds down when expo is below -18 (48ms)
+    PCA-05 non-positive price
+      ✔ reverts when price is zero (49ms)
+      ✔ reverts when price is negative (48ms)
+    PCA-06 confidence validation
+      ✔ reverts ConfidenceTooWide when conf exceeds maxConfidenceBps (51ms)
+    PCA-07 invalid publishTime
+      ✔ reverts when publishTime is zero (49ms)
+      ✔ reverts when publishTime is too far in the future (46ms)
+    PCA-08 cache not initialized
+      ✔ reverts CacheNotInitialized before first refresh (40ms)
+    PCA-09 overflow protection
+      ✔ reverts PriceOverflow when scaling up overflows (42ms)
+    PCA-10 invalid refresh
+      ✔ reverts on update failure and leaves cache unchanged (71ms)
+    PCA-11 publishTime not advanced
+      ✔ reverts PublishTimeNotAdvanced when publishTime does not increase (48ms)
+
+  PythCacheAdapter integration
+    PCA-INT-01 registration and primary price
+      ✔ registers Chainlink primary and Pyth backup; returns primary validated price (129ms)
+    PCA-INT-02 stale Pyth backup
+      ✔ marks backup unhealthy when publishTime exceeds heartbeat (142ms)
+    PCA-INT-03 failover to Pyth
+      ✔ returns Pyth backup price when Chainlink primary is stale (123ms)
+    PCA-INT-04 deviation warning
+      ✔ returns primary when both healthy but prices diverge; emits OracleWarning (135ms)
+    PCA-INT-05 global pause
+      ✔ blocks getValidatedPrice during pause; health views remain available (137ms)
+    PCA-INT-06 all oracles unavailable
+      ✔ reverts ALL_ORACLES_UNAVAILABLE when primary and backup are stale (135ms)
+
+  RecoveryCoordinator integration
+    RC-INT-01 full recovery path
+      ✔ completes safety exit through recovery monitor to ACTIVE (44ms)
+    RC-INT-02 missing coordinator updates
+      ✔ blocks triggerRecovery until coordinator sets flags (144ms)
+    RC-INT-03 stale oracle blocks recovery
+      ✔ blocks assessments and recovery when oracle data is stale (41ms)
+    RC-INT-04 deviation blocks recovery
+      ✔ blocks recovery progress while deviationDetected is true (40ms)
+    RC-INT-05 pause blocks assessments
+      ✔ halts coordinator writes during global pause while views remain available (39ms)
+    RC-INT-06 resume and complete recovery
+      ✔ allows recovery after resume when conditions are subsequently met (54ms)
+    RC-INT-07 backup-only failover blocked
+      ✔ blocks assessment when only backup oracle is healthy
+
+  RecoveryCoordinatorV2
+    RC-01 constructor
+      ✔ stores immutable rulesEngine, oracleManager, and emergencyController
+      ✔ reverts ZeroAddress for missing dependency
+    RC-02 sleeve state
+      ✔ reverts when sleeve is not in RECOVERY_MONITOR (52ms)
+    RC-03 reentry hurdle
+      ✔ sets hurdle to all-time high at safety exit
+      ✔ marks recovery when validated price clears the hurdle
+      ✔ does not mark recovery when price remains below the hurdle
+    RC-04 price tolerance
+      ✔ reverts when submitted price diverges from validated price
+    RC-05 rules engine write
+      ✔ writes recovery flags through RulesEngineV2
+      ✔ reverts when caller is not the recovery coordinator
+    RC-06 emergency pause
+      ✔ blocks assessments during global pause
+    RC-07 deviation gating
+      ✔ blocks assessment when oracle deviation is detected
+    RC-08 primary health
+      ✔ blocks assessment when primary oracle is unhealthy
+    RC-09 stale assessment
+      ✔ reverts when assessmentTimestamp is too old
+
+  RewardsManager
+    registration
+      ✔ registers participant
+      ✔ reverts duplicate registration
+      ✔ reverts registration from non-owner
+    reward calculation
+      ✔ returns zero before vesting starts accrual window elapses
+      ✔ returns positive pending after time elapses
+    reward claiming
+      ✔ claims rewards and marks status claimed
+      ✔ reverts claim with zero balance
+      ✔ reverts claim with insufficient pool funds
+    expiry handling
+      ✔ expires participant via owner
+      ✔ reverts claim after expiry
+      ✔ reverts claim after vesting end timestamp
+
+  RewardsManagerV2
+    constructor and emergency link
+      ✔ reverts zero emergency address
+      ✔ stores immutable emergency reference
+    NORMAL state
+      ✔ registers participant
+      ✔ updates reward balance within accrual cap
+      ✔ claims rewards
+      ✔ expires participant via owner
+    PAUSED state
+      ✔ reverts registration with ProtocolOperationsPaused
+      ✔ reverts updates and expiry with ProtocolOperationsPaused
+      ✔ reverts claims with ProtocolOperationsPaused
+      ✔ allows monitoring views during global pause
+    INCIDENT_REVIEW state
+      ✔ reverts claims with ProtocolOperationsPaused
+      ✔ allows monitoring views during incident review
+    accrual enforcement
+      ✔ reverts when balance exceeds max accrual at current time
+      ✔ reverts when increase exceeds pending accrual since last update
+      ✔ allows balance decrease without accrual increase
+      ✔ exposes maxAccruableBalance view
+      ✔ reverts balance update before reward start
+      ✔ reverts balance update on claimed participant
+      ✔ returns zero maxAccruableBalance for unregistered wallet
+    Resume
+      ✔ restores claims after resumeOperations
+
+  RulesEngine
+    drawdown detection
+      ✔ returns false when price above drawdown floor
+      ✔ returns true when price breaches 7% drawdown
+    safety exit
+      ✔ triggers safety exit on confirmed drawdown
+      ✔ reverts safety exit without drawdown
+    recovery monitoring
+      ✔ starts recovery monitoring from safety exit
+      ✔ reverts recovery monitoring from active state
+    recovery trigger
+      ✔ checkRecoveryConditions returns false with default placeholders
+      ✔ reverts triggerRecovery when conditions not met
+    high water mark
+      ✔ updates high water mark on new peak
+
+  RulesEngineV2
+    constructor and emergency link
+      ✔ reverts zero oracle address
+      ✔ reverts zero emergency address
+      ✔ emits EmergencyControllerLinked and stores immutables
+    NORMAL state
+      ✔ registers asset sleeve (77ms)
+      ✔ detects drawdown
+      ✔ triggers safety exit on confirmed drawdown
+      ✔ starts recovery monitoring from safety exit
+    PAUSED state
+      ✔ reverts protected functions with ProtocolOperationsPaused
+      ✔ allows monitoring views during global pause
+      ✔ owner cannot bypass pause on registerAsset
+    INCIDENT_REVIEW state
+      ✔ reverts protected functions with ProtocolOperationsPaused
+      ✔ allows monitoring views during incident review
+    Resume
+      ✔ restores protected operations after resumeOperations (50ms)
+
+  TimeWarpProtocol
+    TW-01 governance 48h timelock
+      ✔ blocks execution until 48h timelock elapses (41ms)
+      ✔ still blocks execution one hour before timelock expiry
+    TW-02 recovery hurdle cycle
+      ✔ blocks recovery reset until price clears the reentry hurdle (90ms)
+      ✔ preserves RECOVERY_MONITOR until hurdle is cleared (38ms)
+
+  TreasuryManager
+    percentage validation
+      ✔ stores correct BPS constants totaling 10000
+    fee routing
+      ✔ distributes ETH by BPS with remainder to growth
+      ✔ distributes ERC20 fees across wallets
+      ✔ reverts distributeFees when balance is zero
+    unauthorized access
+      ✔ reverts when non-owner updates operations wallet
+      ✔ reverts setOperationsWallet with zero address
+
+  TreasuryManagerV2
+    constructor and emergency link
+      ✔ reverts zero emergency address
+      ✔ stores immutable emergency reference
+    NORMAL state
+      ✔ distributes ETH by BPS with remainder to growth
+      ✔ distributes ERC20 fees across wallets
+      ✔ updates routing wallets
+    PAUSED state
+      ✔ reverts ETH and ERC20 distributions with ProtocolOperationsPaused
+      ✔ reverts wallet updates with ProtocolOperationsPaused
+      ✔ allows receive and getter views during global pause
+      ✔ owner cannot bypass pause on wallet updates
+    INCIDENT_REVIEW state
+      ✔ reverts distributions with ProtocolOperationsPaused
+      ✔ allows getter views during incident review
+    Resume
+      ✔ restores distributions after resumeOperations
+
+  Blueprint 10/10 demo — £10k fee scenarios
+    ✔ Scenario A deposit + Scenario B withdrawal fees with treasury split (124ms)
+
+  FeeCollector
+    ✔ calculates 50 BPS fee correctly (91ms)
+    ✔ routes deposit fee to TreasuryManagerV2 (104ms)
+    ✔ blocks collection during global pause (136ms)
+
+  Integration FLOW 1: OracleManager → RulesEngine
+    ✔ updates high-water mark from validated oracle price (46ms)
+    ✔ detects drawdown when oracle price breaches 7% floor
+    ✔ triggers safety exit after oracle-confirmed drawdown
+
+  Integration FLOW 2: Oracle → Rules → Allocation
+    ✔ runs drawdown event through oracle-validated rules path
+    ✔ enters recovery monitoring after safety exit
+    ✔ blocks recovery approval until engine placeholders are satisfied
+    ✔ generates rebalance plan after drawdown (USDC overweight simulation)
+
+  Integration FLOW 3: Governance lifecycle
+    ✔ executes full proposal lifecycle with timelock (67ms)
+
+  Integration FLOW 4: EmergencyController protection
+    ✔ runs pause → incident review → resume protection cycle (47ms)
+    ✔ preserves incident audit trail after resume (43ms)
+
+  Integration FLOW 5: RewardsManager
+    ✔ runs registration → accrual → claim flow (49ms)
+
+  Integration FLOW 6: TreasuryManager
+    ✔ collects ETH fees and routes by blueprint percentages
+    ✔ collects ERC20 fees and routes across all wallets
+    ✔ validates BPS constants sum to 100%
+
+  Integration V2 FLOW 1: Emergency → Oracle → Rules
+    ✔ detects drawdown and triggers safety exit via validated oracle price
+    ✔ blocks rules and oracle production paths during global pause
+    ✔ restores drawdown and safety exit after resumeOperations (48ms)
+
+  Integration V2 FLOW 2: AllocationEngineV2
+    ✔ generates rebalance plan with signed deltas
+    ✔ blocks updateAllocation and generateRebalancePlan during pause
+    ✔ restores allocation updates after resume
+
+  Integration V2 FLOW 3: TreasuryManagerV2
+    ✔ distributes ETH and ERC20 fees by blueprint BPS
+    ✔ blocks distributions during global pause but allows receive
+    ✔ restores distributions after resume
+
+  Integration V2 FLOW 4: RewardsManagerV2
+    ✔ runs claim flow in NORMAL state
+    ✔ blocks claims during pause but allows views
+    ✔ restores claims after resume
+
+  Integration V2 FLOW 5: GovernanceV2
+    ✔ executes full proposal lifecycle with timelock
+    ✔ blocks create, approve, and execute during pause; allows cancel
+    ✔ restores proposal creation after resume
+
+  Integration V2 FLOW 6: Global pause
+    ✔ blocks protected mutators across all V2 modules (52ms)
+    ✔ allows monitoring views across modules during PAUSED (48ms)
+    ✔ allows oracle pauseAssetOracle and governance cancelProposal during PAUSED
+    ✔ blocks getValidatedPrice during PAUSED
+
+  Liquidity V1 — client cash-out path
+    ✔ mints client units after custodian deposit path and values redemption at published NAV (114ms)
+    ✔ pays instant leg from USDC buffer and queues standard leg for settlement operator (161ms)
+    ✔ completes same-day full exit when buffer and settlement cover entire NAV (126ms)
+    ✔ blocks new redemption requests during global pause but allows fulfilment of queued requests (118ms)
+
+  ClientPoolLedgerStub
+    ✔ credits net units after deposit fee (106ms)
+    ✔ pays net withdrawal after 50 BPS fee (109ms)
+
+  VestingFactory
+    ✔ creates a funded vault with cliff + linear schedule (75ms)
+    ✔ allows beneficiary to claim after cliff + partial vest (70ms)
+    ✔ rejects grants exceeding 3.5M growth cap (58ms)
+
+
+  312 passing (53s)
+
+   [0;32mPASS[0m
+
+[1m── Checking: Blueprint local demo[0m
+   (the fee + pool stub demo runs end to end locally)
+
+> goldbit-platform@1.0.0 validate:blueprint-demo
+> hardhat run scripts/validation/validate-blueprint-demo.js --network hardhat
+
+=== Goldbit 10/10 Blueprint Demo Validation ===
+
+PASS  Scenario A net units: 9950.0
+PASS  Scenario A deposit fee: 50 tUSD
+PASS  5-wallet split: 50.0
+PASS  Scenario B withdrawal fee: 49.75 tUSD
+PASS  Combined platform fees: 99.75 tUSD
+
+=== Summary ===
+RESULT: PASS — Blueprint demo criteria met (local network)
+   [0;32mPASS[0m
+
+[1m── Checking: Refresh metal oracle prices[0m
+   (gold, silver and platinum price caches are fresh on Sepolia (needed every ~hour))
+
+> goldbit-platform@1.0.0 refresh:metals-sepolia
+> node scripts/refresh-metals-sepolia.js
+
+[2026-07-07T19:10:34.825Z] [refresh] signer 0x411e9a6fD5347C3705C91B81ef3548406D055218
+[2026-07-07T19:10:39.770Z] [metals] GOLD — primary adapter refreshed (tx 0xa0cbee83009d0ff5747e736507445ce7927eaa8d8671c06f8900476422f152e2)
+[2026-07-07T19:11:04.824Z] [metals] SILVER — primary adapter refreshed (tx 0xcd1850b5297e7f12b8668c22b97da146f408a377ed6a58f373694defd4e529a8)
+[2026-07-07T19:11:17.629Z] [metals] PLATINUM — primary adapter refreshed (tx 0x5a08febdae038d136b47cd7baa41b27d1f016e03bf00cdc952665fde41e394e5)
+[2026-07-07T19:11:17.629Z] [refresh] done — 3 refreshed, 0 skipped
+   [0;32mPASS[0m
+
+[1m── Checking: Live protocol on Sepolia[0m
+   (the deployed contracts are healthy on the test network)
+
+> goldbit-platform@1.0.0 validate:protocol-sepolia-v2
+> hardhat run scripts/validation/validate-protocol-sepolia-v2.js --network sepolia
+
+STEP 47 — Sepolia protocol validation
+Deployer: 0x411e9a6fD5347C3705C91B81ef3548406D055218
+Block: 11224350
+---
+
+Category verdicts:
+  Oracle: WARNING
+  Rules Engine: PASS
+  Allocation Engine: PASS
+  Treasury: PASS
+  Governance: WARNING
+  Emergency: PASS
+Overall: PASS (with warnings)
+Report: /Users/ALI/Downloads/goldbit-platform/STEP47_PROTOCOL_VALIDATION_REPORT.md
+Snapshot: /Users/ALI/Downloads/goldbit-platform/deployments/sepolia-v2/protocol-validation-snapshot.json
+   [0;32mPASS[0m
+
+[1m── Checking: Keeper monitoring (dry-run)[0m
+   (the 24/7 watcher reads all 5 sleeves and would act correctly — WITHOUT sending any transaction)
+
+> goldbit-platform@1.0.0 keeper:dry-run
+> node scripts/goldbit-keeper.js --dry-run --once
+
+[2026-07-07T19:12:50.997Z] [keeper] Goldbit Keeper starting [DRY-RUN]
+[2026-07-07T19:12:51.625Z] [keeper] mode: DRY-RUN (no transactions)
+[2026-07-07T19:12:51.625Z] [keeper] signer: 0x5AF21f7F8746db2664223B793707838e78A87e17
+[2026-07-07T19:12:51.625Z] [keeper] single tick (--once)
+[2026-07-07T19:12:51.625Z] [keeper] tracking: GOLD, SILVER, PLATINUM, BTC, ETH
+[2026-07-07T19:12:51.626Z] [keeper] treasury thresholds: 0.01 ETH / 1.0 GBIT
+[2026-07-07T19:12:51.685Z] [tick] DRY-RUN — reading chain state only
+[2026-07-07T19:12:51.974Z] [metals] GOLD — WOULD REFRESH primary adapter (fee 0.000000000000000001 ETH)
+[2026-07-07T19:12:52.174Z] [metals] SILVER — WOULD REFRESH primary adapter (fee 0.000000000000000001 ETH)
+[2026-07-07T19:12:52.295Z] [metals] PLATINUM — WOULD REFRESH primary adapter (fee 0.000000000000000001 ETH)
+[2026-07-07T19:12:52.295Z] [metals] oracle refresh: 3 ok, 0 skipped
+[2026-07-07T19:12:52.421Z] [GOLD] state=ACTIVE hwm=4143159000000000000000
+[2026-07-07T19:12:52.576Z] [GOLD] ACTIVE — no drawdown breach
+[2026-07-07T19:12:52.713Z] [SILVER] state=ACTIVE hwm=60793000000000000000
+[2026-07-07T19:12:52.840Z] [SILVER] ACTIVE — no drawdown breach
+[2026-07-07T19:12:52.961Z] [PLATINUM] state=ACTIVE hwm=1649352000000000000000
+[2026-07-07T19:12:53.089Z] [PLATINUM] ACTIVE — no drawdown breach
+[2026-07-07T19:12:53.223Z] [BTC] state=RECOVERY_MONITOR hwm=71845790000000000000000
+[2026-07-07T19:12:53.291Z] [BTC] RECOVERY_MONITOR — validated price 63986220000000000000000
+[2026-07-07T19:12:53.414Z] [dry-run] WOULD SEND ✓ BTC submitAssessment(price=63986220000000000000000, ts=1783451568)
+[2026-07-07T19:12:53.529Z] [BTC] RECOVERY_MONITOR — price 63986220000000000000000 below reentry hurdle 71845790000000000000000
+[2026-07-07T19:12:53.641Z] [ETH] state=RECOVERY_MONITOR hwm=1940464000000000000000
+[2026-07-07T19:12:53.695Z] [ETH] RECOVERY_MONITOR — validated price 1787102900000000000000
+[2026-07-07T19:12:53.806Z] [dry-run] WOULD SEND ✓ ETH submitAssessment(price=1787102900000000000000, ts=1783451568)
+[2026-07-07T19:12:53.918Z] [ETH] RECOVERY_MONITOR — price 1787102900000000000000 below reentry hurdle 1940464000000000000000
+[2026-07-07T19:12:54.032Z] [keeper] dry-run complete — no transactions were broadcast
+   [0;32mPASS[0m

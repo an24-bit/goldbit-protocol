@@ -1,0 +1,147 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "generatedAt": "2026-06-19T12:03:01.123Z",
+  "blockNumber": 11094115,
+  "oracleManager": "0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66",
+  "deployer": "0x411e9a6fD5347C3705C91B81ef3548406D055218",
+  "ownershipMigrated": false,
+  "assets": [
+    {
+      "asset": "BTC",
+      "pair": "BTC/USD",
+      "assetId": "0xe98e2830be1a7e4156d656a7505e65d08c67660dc618072422e9c78053c261e9",
+      "registrationStatus": "REGISTERED",
+      "skipReason": null,
+      "primary": {
+        "role": "primary",
+        "adapterAddress": "0x177Bf8e443Bb7857642191DbE27Dfa9aeCa9e86A",
+        "feedAddressExists": true,
+        "latestRoundDataReturns": true,
+        "pricePositive": true,
+        "timestampValid": true,
+        "feedNotStale": true,
+        "decimalsDetected": 18,
+        "latestPrice": "62474600000000000000000",
+        "latestTimestamp": "1781867172",
+        "validationResult": "PASSED",
+        "errors": []
+      },
+      "backup": {
+        "role": "backup",
+        "adapterAddress": "0x1D2A6E7d8b09BDB33e6D10601C15C58D7B4E6652",
+        "feedAddressExists": true,
+        "latestRoundDataReturns": true,
+        "pricePositive": true,
+        "timestampValid": true,
+        "feedNotStale": true,
+        "decimalsDetected": 18,
+        "latestPrice": "62592380000000000000000",
+        "latestTimestamp": "1781870444",
+        "validationResult": "PASSED",
+        "errors": []
+      },
+      "registrationTx": "0x83f8ad8e004b2a00a828bc93cf81cf17d15e6b5c4ef8d5cf3391441c8aca53e4",
+      "oracleValidation": "PASSED"
+    },
+    {
+      "asset": "ETH",
+      "pair": "ETH/USD",
+      "assetId": "0xaaaebeba3810b1e6b70781f14b2d72c1cb89c0b2b320c43bb67ff79f562f5ff4",
+      "registrationStatus": "REGISTERED",
+      "skipReason": null,
+      "primary": {
+        "role": "primary",
+        "adapterAddress": "0x97ECCDDe83f90546A5B3Ba3D2DfAF15FdA0831d7",
+        "feedAddressExists": true,
+        "latestRoundDataReturns": true,
+        "pricePositive": true,
+        "timestampValid": true,
+        "feedNotStale": true,
+        "decimalsDetected": 18,
+        "latestPrice": "1687360000000000000000",
+        "latestTimestamp": "1781867904",
+        "validationResult": "PASSED",
+        "errors": []
+      },
+      "backup": {
+        "role": "backup",
+        "adapterAddress": "0x7ffff42EdCA77D7Affa6d49C06AC53460B5bDBA1",
+        "feedAddressExists": true,
+        "latestRoundDataReturns": true,
+        "pricePositive": true,
+        "timestampValid": true,
+        "feedNotStale": true,
+        "decimalsDetected": 18,
+        "latestPrice": "1690864655150000000000",
+        "latestTimestamp": "1781870480",
+        "validationResult": "PASSED",
+        "errors": []
+      },
+      "registrationTx": "0xa39e64bb06a61230f5cd4b1ea3f89676d179c232e8c9b023c0ffe770e3750d5e",
+      "oracleValidation": "PASSED"
+    },
+    {
+      "asset": "USDC",
+      "pair": "USDC/USD",
+      "assetId": "0xd6aca1be9729c13d677335161321649cccae6a591554772516700f986f942eaa",
+      "registrationStatus": "REGISTERED",
+      "skipReason": null,
+      "primary": {
+        "role": "primary",
+        "adapterAddress": "0xA114D72617AB8Bfba5BdA7d1640C30Afd9dB64C9",
+        "feedAddressExists": true,
+        "latestRoundDataReturns": true,
+        "pricePositive": true,
+        "timestampValid": true,
+        "feedNotStale": false,
+        "decimalsDetected": 18,
+        "latestPrice": "999732040000000000",
+        "latestTimestamp": "1781861640",
+        "validationResult": "FAILED",
+        "errors": [
+          "Feed stale (heartbeat 3600s)"
+        ]
+      },
+      "backup": {
+        "role": "backup",
+        "adapterAddress": "0xbF36EDB8618bE31f04A68Cf2e9d9981825e49865",
+        "feedAddressExists": true,
+        "latestRoundDataReturns": true,
+        "pricePositive": true,
+        "timestampValid": true,
+        "feedNotStale": true,
+        "decimalsDetected": 18,
+        "latestPrice": "999849960000000000",
+        "latestTimestamp": "1781870504",
+        "validationResult": "PASSED",
+        "errors": []
+      },
+      "registrationTx": "0x71e5e6e0f935d0b78a8e19a3f23778b48086e74617772ede6a841fcff84eb6c9",
+      "oracleValidation": "PASSED"
+    },
+    {
+      "asset": "GOLD",
+      "pair": "XAU/USD",
+      "assetId": "0xdbd17891fc491ac6717dd01ab1f90f82509f1f2e91cd5066f68805860fbdeb72",
+      "registrationStatus": "NOT_REGISTERED",
+      "skipReason": "Primary Chainlink feed unavailable on Sepolia",
+      "primary": null,
+      "backup": null,
+      "registrationTx": null,
+      "oracleValidation": null
+    },
+    {
+      "asset": "SILVER",
+      "pair": "XAG/USD",
+      "assetId": "0x75e02a3ee626f5d4b8bc98cc8de5b102ee067608b6066832ffdc71f78445ac2b",
+      "registrationStatus": "NOT_REGISTERED",
+      "skipReason": "Primary Chainlink feed unavailable on Sepolia",
+      "primary": null,
+      "backup": null,
+      "registrationTx": null,
+      "oracleValidation": null
+    }
+  ],
+  "transactions": []
+}

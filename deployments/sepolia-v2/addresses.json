@@ -1,0 +1,28 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployedAt": "2026-06-19T11:55:59.307Z",
+  "deployer": "0x411e9a6fD5347C3705C91B81ef3548406D055218",
+  "ownershipStatus": "pending",
+  "guardianMultisig": "0x5C1D0131D926322C1751fd9Df26D0C791719a7e2",
+  "governanceMultisig": "0x1209C570805d37928A4B2637aa9fB167Fe9b5322",
+  "treasuryWallets": {
+    "ops": "0xf19107Cf6b5f02cfE55Cb4fE7599BdF603043836",
+    "dev": "0x729458679F10d352eb046b18eD7f466Ca4c511D6",
+    "emergency": "0xFed66f8c5A3E94B661ebCf7C14f12552Aa9FEa70",
+    "insurance": "0xf8EBe840DE86523ED85e5E916a0CcA62cc5df2Ea",
+    "growth": "0x6c3d78c1048c649F88e13fb76080Fee085340cbB"
+  },
+  "contracts": {
+    "GoldbitToken": "0xB5c0C3fEDe60647A14faD81E9e005268409C742a",
+    "EmergencyController": "0x62D95fd7F85252A643fef1aF6af17C889EEFD129",
+    "OracleManagerV2": "0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66",
+    "RulesEngineV2": "0x01c6A484B9Cc3dC2684fA977e906fCf01D44A27e",
+    "RecoveryCoordinatorV2": "0x4a2420b0722f24eeffC36b3E65907907DfD04B62",
+    "AllocationEngineV2": "0x7Ac31E7D05bfda560957C7F243A4284AE2271AfC",
+    "TreasuryManagerV2": "0xF210206C29BbDDa6BB59A8c406dFc024903Bc3CF",
+    "RewardsManagerV2": "0xBed3ab580Fb24b3B1D6c090041F9f699C5ce12b5",
+    "GovernanceV2": "0xB83809386E7277f85e90055AC842405a07C3C4A0",
+    "GovernanceExecutorV2": "0x5bD91F02855c9bDB7Ee1F37cC46E26Ae9b3D832e"
+  }
+}

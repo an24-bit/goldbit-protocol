@@ -1,0 +1,25 @@
+sheet,section,field,value,notes
+1_Summary,meta,as_of_date,[AS_OF_DATE],Placeholder only
+1_Summary,meta,prepared_by,[PREPARER_NAME],Placeholder only
+1_Summary,meta,company,Goldbit Ltd,Factual
+1_Summary,meta,company_number,17298438,Factual
+1_Summary,meta,share_class,Ordinary shares,Confirm in articles
+1_Summary,meta,nominal_value_gbp,[NOMINAL_VALUE_GBP],From articles / filings
+1_Summary,meta,total_issued_shares,[TOTAL_ISSUED_SHARES],Do not invent
+1_Summary,meta,fully_diluted_shares,[FULLY_DILUTED_SHARES],Equals issued if no options
+1_Summary,holder,shareholder_1_name,[FOUNDER_LEGAL_NAME],Single founder assumed — confirm
+1_Summary,holder,shareholder_1_type,Founder / director,
+1_Summary,holder,shareholder_1_shares,[SHARES],From register / certificates
+1_Summary,holder,shareholder_1_pct_issued,[PCT],Must sum to 100%
+1_Summary,holder,shareholder_1_vesting,[NONE / TEMPLATE / EXECUTED],
+1_Summary,holder,shareholder_2_name,[LEAVE_BLANK_IF_NONE],No external investors yet
+1_Summary,holder,shareholder_2_shares,[SHARES_OR_BLANK],
+1_Summary,dilution,options_warrants_outstanding,[NONE / LIST],State NONE if none
+1_Summary,dilution,option_pool_unallocated,[POOL_SHARES_OR_NONE],
+4_History,event,date,[INCORPORATION_OR_EVENT_DATE],
+4_History,event,type,[ALLOTMENT / TRANSFER / BUYBACK],
+4_History,event,parties,[PARTIES],
+4_History,event,shares,[SHARES],
+4_History,event,consideration,[TBC],
+4_History,event,resolution_ref,[REF],
+4_History,event,evidence_file,[FILENAME],

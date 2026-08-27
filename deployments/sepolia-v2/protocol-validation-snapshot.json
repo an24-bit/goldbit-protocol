@@ -1,0 +1,553 @@
+{
+  "generatedAt": "2026-07-07T19:12:49.732Z",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "blockNumber": 11224357,
+  "deployer": "0x411e9a6fD5347C3705C91B81ef3548406D055218",
+  "ownershipStatus": "pending",
+  "categoryVerdicts": {
+    "Oracle": "WARNING",
+    "Rules Engine": "PASS",
+    "Allocation Engine": "PASS",
+    "Treasury": "PASS",
+    "Governance": "WARNING",
+    "Emergency": "PASS"
+  },
+  "overall": "PASS (with warnings)",
+  "results": [
+    {
+      "category": "Oracle",
+      "name": "BTC backup cache refresh",
+      "status": "PASS",
+      "detail": "Hermes → PythCacheAdapter"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH backup cache refresh",
+      "status": "PASS",
+      "detail": "Hermes → PythCacheAdapter"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC backup cache refresh",
+      "status": "PASS",
+      "detail": "Hermes → PythCacheAdapter"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD registration",
+      "status": "PASS",
+      "detail": "assetId registered"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD primary feed",
+      "status": "PASS",
+      "detail": "price=63986.22 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD backup feed",
+      "status": "PASS",
+      "detail": "price=63521.7125 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD failover",
+      "status": "PASS",
+      "detail": "Both feeds healthy"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD stale handling",
+      "status": "PASS",
+      "detail": "Primary fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD getPrimaryPrice rejects stale",
+      "status": "PASS",
+      "detail": "Primary accepted"
+    },
+    {
+      "category": "Oracle",
+      "name": "BTC/USD getValidatedPrice",
+      "status": "PASS",
+      "detail": "63986.22 (deviation=false)"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD registration",
+      "status": "PASS",
+      "detail": "assetId registered"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD primary feed",
+      "status": "PASS",
+      "detail": "price=1787.1029 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD backup feed",
+      "status": "PASS",
+      "detail": "price=1778.02712085 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD failover",
+      "status": "PASS",
+      "detail": "Both feeds healthy"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD stale handling",
+      "status": "PASS",
+      "detail": "Primary fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD getPrimaryPrice rejects stale",
+      "status": "PASS",
+      "detail": "Primary accepted"
+    },
+    {
+      "category": "Oracle",
+      "name": "ETH/USD getValidatedPrice",
+      "status": "PASS",
+      "detail": "1787.1029 (deviation=false)"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD registration",
+      "status": "PASS",
+      "detail": "assetId registered"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD primary feed",
+      "status": "WARNING",
+      "detail": "price positive but stale (testnet Chainlink)"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD backup feed",
+      "status": "PASS",
+      "detail": "price=0.99976696 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD failover",
+      "status": "PASS",
+      "detail": "Failover to backup (primary stale)"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD stale handling",
+      "status": "PASS",
+      "detail": "Stale primary detected"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD getPrimaryPrice rejects stale",
+      "status": "PASS",
+      "detail": "STALE_ORACLE_DATA"
+    },
+    {
+      "category": "Oracle",
+      "name": "USDC/USD getValidatedPrice",
+      "status": "PASS",
+      "detail": "0.99976696 (deviation=false)"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD registration",
+      "status": "PASS",
+      "detail": "assetId registered"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD primary feed",
+      "status": "PASS",
+      "detail": "price=4110.62 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD backup feed",
+      "status": "WARNING",
+      "detail": "stale or invalid: updatedAt=1783440431"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD failover",
+      "status": "PASS",
+      "detail": "Primary healthy"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD stale handling",
+      "status": "PASS",
+      "detail": "Primary fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD getPrimaryPrice rejects stale",
+      "status": "PASS",
+      "detail": "Primary accepted"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAU/USD getValidatedPrice",
+      "status": "PASS",
+      "detail": "4110.62 (deviation=false)"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD registration",
+      "status": "PASS",
+      "detail": "assetId registered"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD primary feed",
+      "status": "PASS",
+      "detail": "price=59.95825 fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD backup feed",
+      "status": "WARNING",
+      "detail": "stale or invalid: updatedAt=1783440501"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD failover",
+      "status": "PASS",
+      "detail": "Primary healthy"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD stale handling",
+      "status": "PASS",
+      "detail": "Primary fresh"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD getPrimaryPrice rejects stale",
+      "status": "PASS",
+      "detail": "Primary accepted"
+    },
+    {
+      "category": "Oracle",
+      "name": "XAG/USD getValidatedPrice",
+      "status": "PASS",
+      "detail": "59.95825 (deviation=false)"
+    },
+    {
+      "category": "Oracle",
+      "name": "Global deviation threshold",
+      "status": "PASS",
+      "detail": "500 BPS (default 500)"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Drawdown threshold constant",
+      "status": "PASS",
+      "detail": "MAX_DRAWDOWN_BPS=700"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Drawdown floor calculation",
+      "status": "PASS",
+      "detail": "floor=93000.0 expected=93000.0"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Drawdown detection",
+      "status": "PASS",
+      "detail": "Validated (prior probe; sleeve in RECOVERY_MONITOR)"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Safety exit logic",
+      "status": "PASS",
+      "detail": "state=1 achieved (prior probe)"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Recovery monitoring start",
+      "status": "PASS",
+      "detail": "state=2 (RECOVERY_MONITOR)"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Recovery reset logic",
+      "status": "DEFERRED",
+      "detail": "Live reset when price clears reentry hurdle (landing-page aligned rule)"
+    },
+    {
+      "category": "Rules Engine",
+      "name": "Recovery coordinator link",
+      "status": "PASS",
+      "detail": "0x4a2420b0722f24eeffC36b3E65907907DfD04B62"
+    },
+    {
+      "category": "Allocation Engine",
+      "name": "Target weights deployed",
+      "status": "PASS",
+      "detail": "gold=2500 sovereign=2500 usdc=2500 crypto=1500 metals=1000"
+    },
+    {
+      "category": "Allocation Engine",
+      "name": "Total allocation BPS",
+      "status": "PASS",
+      "detail": "10000 BPS"
+    },
+    {
+      "category": "Allocation Engine",
+      "name": "Invariant validateAllocationModel",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "category": "Allocation Engine",
+      "name": "Rebalance plan (matched state)",
+      "status": "PASS",
+      "detail": "deltas: gold=0 sovereign=0"
+    },
+    {
+      "category": "Allocation Engine",
+      "name": "Invalid config rejection",
+      "status": "PASS",
+      "detail": "isValid=false"
+    },
+    {
+      "category": "Treasury",
+      "name": "operationsWallet wiring",
+      "status": "PASS",
+      "detail": "0xf19107Cf6b5f02cfE55Cb4fE7599BdF603043836"
+    },
+    {
+      "category": "Treasury",
+      "name": "developmentWallet wiring",
+      "status": "PASS",
+      "detail": "0x729458679F10d352eb046b18eD7f466Ca4c511D6"
+    },
+    {
+      "category": "Treasury",
+      "name": "emergencyWallet wiring",
+      "status": "PASS",
+      "detail": "0xFed66f8c5A3E94B661ebCf7C14f12552Aa9FEa70"
+    },
+    {
+      "category": "Treasury",
+      "name": "insuranceWallet wiring",
+      "status": "PASS",
+      "detail": "0xf8EBe840DE86523ED85e5E916a0CcA62cc5df2Ea"
+    },
+    {
+      "category": "Treasury",
+      "name": "growthWallet wiring",
+      "status": "PASS",
+      "detail": "0x6c3d78c1048c649F88e13fb76080Fee085340cbB"
+    },
+    {
+      "category": "Treasury",
+      "name": "Fee split BPS constants",
+      "status": "PASS",
+      "detail": "ops=4000 dev=2500 emergency=1500 insurance=1000 growth=1000"
+    },
+    {
+      "category": "Treasury",
+      "name": "Split calculation integrity",
+      "status": "PASS",
+      "detail": "10000 wei → ops=4000 dev=2500 emg=1500 ins=1000 growth=1000"
+    },
+    {
+      "category": "Treasury",
+      "name": "Live fee distribution (ETH)",
+      "status": "PASS",
+      "detail": "0.001 ETH distributed"
+    },
+    {
+      "category": "Treasury",
+      "name": "Treasury state integrity",
+      "status": "PASS",
+      "detail": "EmergencyController linked"
+    },
+    {
+      "category": "Governance",
+      "name": "EmergencyController.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceV2.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "OracleManagerV2.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "RulesEngineV2.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "AllocationEngineV2.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "TreasuryManagerV2.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "RewardsManagerV2.owner",
+      "status": "PASS",
+      "detail": "0x411e9a6fD5347C3705C91B81ef3548406D055218 (deployer)"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceV2.governanceExecutor",
+      "status": "PASS",
+      "detail": "0x5bD91F02855c9bDB7Ee1F37cC46E26Ae9b3D832e -> 0x5bD91F02855c9bDB7Ee1F37cC46E26Ae9b3D832e"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceExecutorV2.governanceV2",
+      "status": "PASS",
+      "detail": "0xB83809386E7277f85e90055AC842405a07C3C4A0 -> 0xB83809386E7277f85e90055AC842405a07C3C4A0"
+    },
+    {
+      "category": "Governance",
+      "name": "RulesEngineV2.recoveryCoordinator",
+      "status": "PASS",
+      "detail": "0x4a2420b0722f24eeffC36b3E65907907DfD04B62 -> 0x4a2420b0722f24eeffC36b3E65907907DfD04B62"
+    },
+    {
+      "category": "Governance",
+      "name": "RecoveryCoordinatorV2.rulesEngine",
+      "status": "PASS",
+      "detail": "0x01c6A484B9Cc3dC2684fA977e906fCf01D44A27e -> 0x01c6A484B9Cc3dC2684fA977e906fCf01D44A27e"
+    },
+    {
+      "category": "Governance",
+      "name": "RecoveryCoordinatorV2.oracleManager",
+      "status": "PASS",
+      "detail": "0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66 -> 0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66"
+    },
+    {
+      "category": "Governance",
+      "name": "RulesEngineV2.oracleManager",
+      "status": "PASS",
+      "detail": "0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66 -> 0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceExecutorV2.rewardsManager",
+      "status": "PASS",
+      "detail": "0xBed3ab580Fb24b3B1D6c090041F9f699C5ce12b5 -> 0xBed3ab580Fb24b3B1D6c090041F9f699C5ce12b5"
+    },
+    {
+      "category": "Governance",
+      "name": "Timelock duration",
+      "status": "PASS",
+      "detail": "172800s (48h expected)"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceExecutor.oracleManager",
+      "status": "PASS",
+      "detail": "0xc9e5F54EE8Bf2fCFeFB82C97654aea3cA9321B66"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceExecutor.allocationEngine",
+      "status": "PASS",
+      "detail": "0x7Ac31E7D05bfda560957C7F243A4284AE2271AfC"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceExecutor.treasuryManager",
+      "status": "PASS",
+      "detail": "0xF210206C29BbDDa6BB59A8c406dFc024903Bc3CF"
+    },
+    {
+      "category": "Governance",
+      "name": "GovernanceExecutor.rulesEngine",
+      "status": "PASS",
+      "detail": "0x01c6A484B9Cc3dC2684fA977e906fCf01D44A27e"
+    },
+    {
+      "category": "Governance",
+      "name": "Upgrade permissions",
+      "status": "SKIPPED",
+      "detail": "No upgradeable proxies in V2 stack"
+    },
+    {
+      "category": "Emergency",
+      "name": "Initial state NORMAL",
+      "status": "PASS",
+      "detail": "state=0"
+    },
+    {
+      "category": "Emergency",
+      "name": "Pause activation",
+      "status": "PASS",
+      "detail": "NORMAL → PAUSED"
+    },
+    {
+      "category": "Emergency",
+      "name": "Oracle blocked during pause",
+      "status": "PASS",
+      "detail": "Production path blocked while PAUSED"
+    },
+    {
+      "category": "Emergency",
+      "name": "Oracle health readable during pause",
+      "status": "PASS",
+      "detail": "Ungated getOracleHealth available per spec"
+    },
+    {
+      "category": "Emergency",
+      "name": "Incident review transition",
+      "status": "PASS",
+      "detail": "PAUSED → INCIDENT_REVIEW"
+    },
+    {
+      "category": "Emergency",
+      "name": "Resume operations",
+      "status": "PASS",
+      "detail": "INCIDENT_REVIEW → NORMAL"
+    },
+    {
+      "category": "Emergency",
+      "name": "Recovery to NORMAL",
+      "status": "PASS",
+      "detail": "state=0"
+    },
+    {
+      "category": "Governance",
+      "name": "GBIT supply cap",
+      "status": "PASS",
+      "detail": "totalSupply=10000000.0"
+    },
+    {
+      "category": "Governance",
+      "name": "Founder GBIT custody (Phase 1)",
+      "status": "WARNING",
+      "detail": "deployer holds 9999999.82 / 10000000.0"
+    }
+  ]
+}
